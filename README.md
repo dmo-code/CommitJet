@@ -1,6 +1,12 @@
 # CommitJet
 
-A native macOS menu bar app for reviewing Git changes and creating local commits. CommitJet supports selective staging, local branch management, fetching and fast-forwarding remote changes, pushing to a configured remote, and optional commit message suggestions from Ollama.
+A native macOS menu bar app for reviewing Git changes and creating local commits. CommitJet supports selective staging, local branch management, commit history and branch comparison, fetching and fast-forwarding remote changes, pushing to a configured remote, and optional commit message suggestions from Ollama.
+
+## What's new in 1.0.4
+
+- Review commit history and commit details, and compare local branches with readable diffs.
+- Resize columns in the commit history by dragging.
+- The sidebar and change summary have been improved.
 
 ## Product preview
 
@@ -28,7 +34,7 @@ The app uses SwiftUI `MenuBarExtra` with the native window style and has no Dock
    xcodebuild -project CommitJet.xcodeproj -scheme CommitJet -destination 'platform=macOS' -derivedDataPath /tmp/CommitJetDerived CODE_SIGNING_ALLOWED=NO build
    ```
 
-The app appears in the menu bar. Choose a local Git repository to see its current branch, changed-file count, and an expandable, scrollable list of changed paths and statuses. Select files and use **Stage selected** or **Unstage selected** to manage the Git staging area. Commits and AI message suggestions use staged changes only. Select the branch name to search, create, switch, or delete local branches. Use the More menu to inspect commits and compare local branches, including commit details and read-only diffs. Git keeps compatible working-tree changes and blocks a switch if it would overwrite them. Enter a commit message, then select **Commit**. When the tracked remote branch is ahead, choose **Pull remote changes** to fetch and fast-forward the current branch. When local commits are ready, the main action offers synchronization or branch publishing. On the first commit in each repository, confirm that the staged changes should be committed. Select **Don't show again** in that warning to suppress it for future commits; you can restore confirmations in Settings.
+The app appears in the menu bar. Choose a local Git repository to see its current branch, changed-file count, and an expandable, scrollable list of changed paths and statuses. Select files and use **Stage selected** or **Unstage selected** to manage the Git staging area. Commits and AI message suggestions use staged changes only. Select the branch name to search, create, switch, or delete local branches. Use the More menu to inspect commits and compare local branches, including commit details and read-only diffs. Drag the column dividers in commit history to adjust their widths. Git keeps compatible working-tree changes and blocks a switch if it would overwrite them. Enter a commit message, then select **Commit**. When the tracked remote branch is ahead, choose **Pull remote changes** to fetch and fast-forward the current branch. When local commits are ready, the main action offers synchronization or branch publishing. On the first commit in each repository, confirm that the staged changes should be committed. Select **Don't show again** in that warning to suppress it for future commits; you can restore confirmations in Settings.
 
 ### Keyboard shortcuts
 
@@ -41,14 +47,13 @@ CommitJet is distributed outside the App Store with an ad-hoc signature. It is n
 To build a release ZIP locally:
 
 ```sh
-   ./scripts/package-release.sh 1.0.2
+   ./scripts/package-release.sh 1.0.4
 ```
 
-The script writes `CommitJet-1.0.2-macOS.zip` and its SHA-256 checksum under `.build/releases/`. To publish a GitHub Release, push a version tag after committing the release changes:
+The script writes `CommitJet-1.0.4-macOS.zip` and its SHA-256 checksum under `.build/releases/`. To publish a GitHub Release, push the release commit and version tag:
 
 ```sh
-git tag v1.0.2
-git push origin v1.0.2
+git push origin main v1.0.4
 ```
 
 Pushing a `v*` tag runs the GitHub Actions release workflow, which builds the app with an ad-hoc signature and attaches the ZIP and checksum to a GitHub Release. If `.github/release-notes/<tag>.md` exists, the workflow uses it as the release description; otherwise it generates notes from the commits.
